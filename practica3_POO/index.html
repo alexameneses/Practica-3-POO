@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Sumatoria de 1 hasta n</h1>
+    <!--Etiqueta para la sumatoria del número-->
+    <label for="Hasta que número">¿Hasta que número quieres sumar?</label>
+    <input type="number" id="numero">
+    <button onclick="calcularSumatoria()">Calcular</button>
+    <div id="resultado"></div>
+    <!--FORMULARIO PARA EL FACTORIAL-->
+    <form id="formulario">
+        <label for="factorial">¿De que número necesitas el factorial?</label>
+        <input type="number" id="facto">
+        <button type="button" onclick="calcularFactorial()">Calcular</button>
+        <div id="factoriall"></div>
+    </form>
+    <!--FORMULARIO PARA EL RETO ADICIONAL: SERIE NUMÉRICA-->
+       <form >
+        <label for="reto">Ingresa un número positivo y entero</label>
+        <input type="number" id="nserie">
+        <button type="button" onclick="serieNumerica()">Calcular</button>
+        <div id="serie"></div>
+    </form>
+    <!--BOTÓN PARA BORRAR DATOS-->
+    <button onclick="borrarDatos()">Borrar</button>
+    <script>
+        //FUNCIÓN PARA CALCULAR LA SUMATORIA
+        function calcularSumatoria() {
+            const numero = Number(document.getElementById('numero').value);
+            //CONDICIONAMIENTO PARA NO ACEPTAR NEGATIVOS NI DECIMALES
+            if(numero < 0 || !Number.isInteger(numero)){
+                document.getElementById('resultado').innerHTML = "Teclea un número positivo porfavor";
+                return;
+            }
+            let sumatoria = 0;
+            let i = 1
+            //CICLO WHILE QUE CALCULA LA SUMATORIA
+           while(i<=numero){
+            sumatoria += i;
+            i++;
+           }
+            document.getElementById('resultado').innerHTML = "La sumatoria de 1 hasta " + numero + " es " + sumatoria;
+        }
+        //FUNCIÓN PARA CALCULAR EL FACTORIAL
+        function calcularFactorial() {
+            const facto = Number(document.getElementById('facto').value);
+            let factorial = 1;
+            //CONDICIONAMIENTO PARA NO ACEPTAR NEGATIVOS NI DECIMALES
+            if(facto < 0 || !Number.isInteger(facto)){
+                document.getElementById('factoriall').innerHTML = "Solo números enteros positivos";
+                return;
+            }
+            //CICLO QUE CALCULA EL FACTORIAL
+            for (let i = 1; i<=facto; i++) {
+                factorial *= i;
+            }
+            document.getElementById('factoriall').innerHTML = "El factorial de " + facto + " es " + factorial;
+        }
+        //FUNCIÓN PARA LA SERIE NUMÉRICA
+        function serieNumerica() {
+            const nserie = Number(document.getElementById('nserie').value);
+            let sumatoria = 0;
+            let parimpar = "";
+            //CONDICIONAMIENTO PARA NO ACEPTAR NEGATIVOS NI DECIMALES
+            if(nserie < 0 || !Number.isInteger(nserie)){
+                document.getElementById('serie').innerHTML = "Entero positivo dije >:(";
+                return;
+            }
+            //CONDICIONAMIENTO PARA QUE INDIQUE SI EL NÚMERO ES PAR O IMPAR
+            if(nserie%2===0){
+            parimpar= nserie + " es número par" + "<br>";
+            } else {
+                parimpar= nserie + " es número impar" + "<br>";
+            }
+            //CICLO PARA GUARDAR E IMPRIMIR LA SERIE
+            let serie="";
+            for(let i=1; i<=nserie; i++) {
+                serie += i + "<br>";
+                sumatoria += i;
+            }
+             document.getElementById('serie').innerHTML = serie +"La sumatoria es: " +  sumatoria +"<br>"+parimpar;
+        }
+        //FUNCIÓN PARA LIMPIAR INPUTS Y CONTENEDORES
+          function borrarDatos(){
+            document.getElementById("facto").value = "";
+            document.getElementById("numero").value = "";
+            document.getElementById("nserie").value = "";
+            document.getElementById("factoriall").innerHTML = "";
+            document.getElementById("serie").innerHTML = "";
+            document.getElementById("resultado").innerHTML = "";
+     }
+    </script>
+</body>
+</html>
